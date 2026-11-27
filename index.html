@@ -3,27 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faculty of Engineering Students Union - Horus University</title>
-    <link rel="stylesheet" href="style.css">
+    <title>اتحاد طلاب كلية الهندسة - جامعة حورس | Union HUE</title>
+    <!-- استدعاء خط Cairo الاحترافي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- شاشة الدخلة الهندسية (Engineering Preloader) -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="gear-wrapper">
+                <i class="fa-solid fa-gear gear-spin-slow"></i>
+                <img src="logo.jpeg" alt="Union HUE Logo" class="preloader-logo">
+            </div>
+            <h2 class="loader-title">اتحاد طلاب كلية الهندسة</h2>
+            <p class="loader-sub">HORUS UNIVERSITY - NEW DAMIETTA</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- الهيدر وشريط التنقل -->
-    <header>
+    <header id="mainHeader">
         <div class="container navbar">
             <div class="logo">
-                <!-- تم تعديل الامتداد إلى logo.jpeg -->
                 <img src="logo.jpeg" alt="Horus University Logo" class="union-logo-img">
-                <span class="logo-text">Union HUE</span>
+                <div class="logo-titles">
+                    <span class="logo-text">UNION HUE</span>
+                    <span class="logo-subtext">كلية الهندسة - جامعة حورس</span>
+                </div>
             </div>
             <nav>
                 <ul id="navLinks">
-                    <li><a href="#home">الرئيسية</a></li>
-                    <li><a href="#news">شريط الأخبار</a></li>
-                    <li><a href="#events">معرض الأحداث</a></li>
-                    <li><a href="#about">عن الاتحاد</a></li>
-                    <li><a href="#contact">اتصل بنا</a></li>
+                    <li><a href="#home" class="active">الرئيسية</a></li>
+                    <li><a href="#media-hub">مركز الميديا</a></li>
+                    <li><a href="#campus-map">خريطة الكلية</a></li>
+                    <li><a href="#geo-location">الموقع الجغرافي</a></li>
+                    <li><a href="#student-guide">دليل الطالب و GPA</a></li>
+                    <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
                 </ul>
             </nav>
             <div class="menu-toggle" id="mobile-menu">
@@ -33,149 +56,451 @@
     </header>
 
     <!-- شريط الأخبار المتحرك -->
-    <div id="news" class="ticker-container">
-        <div class="ticker-title"><i class="fa-solid fa-bullhorn"></i> أخبار الاتحاد:</div>
+    <div class="ticker-container">
+        <div class="ticker-title"><i class="fa-solid fa-bolt"></i> عاجل الاتحاد:</div>
         <div class="ticker-wrap">
             <div class="ticker-move">
-                <div class="ticker-item">📢 فتح باب الترشيح لانتخابات اتحاد طلاب كلية الهندسة بجامعة حورس للعام الدراسي الحالي.</div>
-                <div class="ticker-item">🏆 إعلان جدول مباريات اليوم الرياضي السنوي لكليات الهندسة.</div>
-                <div class="ticker-item">💡 مؤتمر كليه هندسه حاسبات يقدم أحدث مشاريع الذكاء الاصطناعي.</div>
-                <div class="ticker-item">⚡ زيارة ميدانية لطلاب كلية هندسة اتصالات لأكبر شركات الاتصالات المصرية.</div>
+                <div class="ticker-item">📢 بدء التسجيل في مسابقة الابتكارات الهندسية السنوية برعاية عميد الكلية.</div>
+                <div class="ticker-item">📍 الموقع الجغرافي لجامعة حورس وكلية الهندسة متاح الآن مع إحداثيات الوصول السريع.</div>
+                <div class="ticker-item">📱 تابع تغطيات الفعاليات لحظة بلحظة عبر فيسبوك، إنستغرام، تيك توك، ولينكدإن.</div>
+                <div class="ticker-item">💡 ورشة عمل مجانية في الذكاء الاصطناعي والأنظمة المدمجة الأسبوع القادم.</div>
             </div>
         </div>
     </div>
 
     <!-- قسم الرئيسية (Hero Section) -->
-    <section id="home" class="hero">
-        <div class="container hero-content">
-            <h1>اتحاد طلاب كلية الهندسة - <span>جامعة حورس</span></h1>
-            <p>Faculty of Engineering Students Union - Horus University</p>
-            <a href="#events" class="btn">استكشف فعاليات الأحداث</a>
+    <section id="home" class="hero blueprint-bg">
+        <div class="hero-overlay"></div>
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="badge-eng">
+                    <span class="radar-dot"></span>
+                    <i class="fa-solid fa-compass-drafting"></i> المنصة الرسمية لطلاب الهندسة - دمياط الجديدة
+                </div>
+                <h1>صوت الطالب الهندسي..<br><span>رؤية، ابتكار، وقيادة</span></h1>
+                <p>الموقع الرسمي لاتحاد طلاب كلية الهندسة بجامعة حورس. بوابتك الشاملة لمتابعة كافة الفعاليات، الميديا، الخريطة التفاعلية للكلية، الموقع الجغرافي، والخدمات الأكاديمية.</p>
+                
+                <div class="hero-btns">
+                    <a href="#campus-map" class="btn btn-gold"><i class="fa-solid fa-map-location-dot"></i> خريطة الكلية التفاعلية</a>
+                    <a href="#media-hub" class="btn btn-outline"><i class="fa-solid fa-photo-film"></i> معرض الميديا والفعاليات</a>
+                </div>
+
+                <!-- شريط أيقونات السوشيال ميديا التفاعلي في الهيرو -->
+                <div class="hero-social-bar">
+                    <span class="social-label">منصاتنا الرسمية:</span>
+                    <div class="social-dock">
+                        <a href="https://www.facebook.com/Engineering.horus" target="_blank" rel="noopener noreferrer" class="social-btn fb" aria-label="Facebook" title="فيسبوك كلية الهندسة - جامعة حورس">
+                            <i class="fa-brands fa-facebook-f"></i>
+                            <span class="social-tooltip">Facebook</span>
+                        </a>
+                        <a href="https://www.instagram.com/hue_engineering/?hl=en" target="_blank" rel="noopener noreferrer" class="social-btn ig" aria-label="Instagram" title="إنستغرام اتحاد طلاب الهندسة">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span class="social-tooltip">Instagram</span>
+                        </a>
+                        <a href="https://www.tiktok.com/@horusuniversityofficial" target="_blank" rel="noopener noreferrer" class="social-btn tt" aria-label="TikTok" title="تيك توك جامعة حورس الرسمي">
+                            <i class="fa-brands fa-tiktok"></i>
+                            <span class="social-tooltip">TikTok</span>
+                        </a>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn li" aria-label="LinkedIn" title="لينكدإن اتحاد طلاب الهندسة">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                            <span class="social-tooltip">LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- إحصائيات سريعة -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>+7</h3>
+                        <span>أقسام هندسية</span>
+                    </div>
+                    <div class="stat-item">
+                        <h3>+45</h3>
+                        <span>فعالية ومؤتمر</span>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <span>دعم طلابي مستمر</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="logo-showcase">
+                    <div class="radar-wave"></div>
+                    <div class="orbit-ring"></div>
+                    <img src="logo.jpeg" alt="شعار اتحاد طلاب هندسة حورس">
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- قسم معرض الأحداث (الصور الأربعة) -->
-    <section id="events" class="section events-section">
+    <!-- مركز الميديا المتكامل -->
+    <section id="media-hub" class="section media-section">
         <div class="container">
-            <h2 class="section-title">أحداث اتحاد طلاب حورس (HUE)</h2>
-            <p class="section-desc">اضغط على أي حدث لاستعراض معرض الصور الخاص به</p>
+            <div class="section-header">
+                <span class="sub-tag">أرشيف الاتحاد</span>
+                <h2 class="section-title">مركز الميديا والفعاليات (Media Hub)</h2>
+                <p class="section-desc">تغطية شاملة بالصور والفيديو لكافة أنشطة اللجان والمؤتمرات داخل كلية الهندسة</p>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterMedia('all', this)">الكل</button>
+                <button class="filter-btn" onclick="filterMedia('scientific', this)">اللجنة العلمية والمؤتمرات</button>
+                <button class="filter-btn" onclick="filterMedia('sports', this)">النشاط الرياضي</button>
+                <button class="filter-btn" onclick="filterMedia('videos', this)">فيديوهات وتغطيات</button>
+            </div>
             
-            <div class="events-grid">
-                <!-- الحدث 1: اليوم الرياضي -->
-                <div class="event-card" onclick="openGallery('sports')">
+            <div class="events-grid" id="mediaGrid">
+                <div class="event-card" data-category="sports" onclick="openGallery('sports')">
                     <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=600&q=80')">
-                        <span class="event-tag">نشاط طلابي</span>
+                        <span class="event-tag"><i class="fa-solid fa-trophy"></i> نشاط رياضي</span>
                     </div>
                     <div class="event-info">
-                        <h3>اليوم الرياضي السنوي</h3>
-                        <p>منافسات حماسية وأجواء مفعمة بالحيوية والنشاط بين طلاب الأقسام المختلفة.</p>
-                        <span class="gallery-hint"><i class="fa-solid fa-images"></i> عرض الصور (4 صور)</span>
+                        <h3>اليوم الرياضي السنوي للهندسة</h3>
+                        <p>منافسات قوية بين فرق الأقسام في كرة القدم، السلة، وتنس الطاولة بحضور قيادات الكلية.</p>
+                        <span class="gallery-hint"><i class="fa-solid fa-images"></i> استعراض الألبوم (4 صور)</span>
                     </div>
                 </div>
 
-                <!-- الحدث 2: هندسة طبية -->
-                <div class="event-card" onclick="openGallery('biomedical')">
+                <div class="event-card" data-category="scientific" onclick="openGallery('biomedical')">
                     <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80')">
-                        <span class="event-tag">كلية الهندسة الطبية</span>
+                        <span class="event-tag"><i class="fa-solid fa-heart-pulse"></i> هندسة طبية</span>
                     </div>
                     <div class="event-info">
-                        <h3>معرض الهندسة الطبية</h3>
-                        <p>ابتكارات هندسية متقدمة ونماذج أجهزة طبية بأيدي طلاب الكلية المبدعين.</p>
-                        <span class="gallery-hint"><i class="fa-solid fa-images"></i> عرض الصور (4 صور)</span>
+                        <h3>معرض ابتكارات الهندسة الطبية</h3>
+                        <p>عرض نماذج الأجهزة الطبية الذكية ومشاريع التخرج لطلاب قسم الهندسة الطبية الحيوية.</p>
+                        <span class="gallery-hint"><i class="fa-solid fa-images"></i> استعراض الألبوم (4 صور)</span>
                     </div>
                 </div>
 
-                <!-- الحدث 3: هندسة حاسبات -->
-                <div class="event-card" onclick="openGallery('computers')">
+                <div class="event-card" data-category="scientific" onclick="openGallery('computers')">
                     <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80')">
-                        <span class="event-tag">كلية هندسة الحاسبات</span>
+                        <span class="event-tag"><i class="fa-solid fa-laptop-code"></i> هندسة حاسبات</span>
                     </div>
                     <div class="event-info">
-                        <h3>مؤتمر هندسة حاسبات البرمجي</h3>
-                        <p>استعراض مشاريع التخرج البرمجية وتطبيقات الذكاء الاصطناعي والأمن السيبراني.</p>
-                        <span class="gallery-hint"><i class="fa-solid fa-images"></i> عرض الصور (4 صور)</span>
+                        <h3>ملتقى البرمجة والذكاء الاصطناعي</h3>
+                        <p>هاكاثون البرمجة وعرض أحدث حلول الأمن السيبراني وتطوير الأنظمة الذكية.</p>
+                        <span class="gallery-hint"><i class="fa-solid fa-images"></i> استعراض الألبوم (4 صور)</span>
                     </div>
                 </div>
 
-                <!-- الحدث 4: اتصالات -->
-                <div class="event-card" onclick="openGallery('communications')">
-                    <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80')">
-                        <span class="event-tag">كلية الاتصالات</span>
+                <div class="event-card" data-category="videos" onclick="openVideoModal('فيديو ملخص أنشطة اتحاد طلاب الهندسة', 'https://www.youtube.com/embed/dQw4w9WgXcQ')">
+                    <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80')">
+                        <span class="event-tag video-badge"><i class="fa-solid fa-video"></i> فيديو حصري</span>
+                        <div class="play-icon"><i class="fa-solid fa-play"></i></div>
                     </div>
                     <div class="event-info">
-                        <h3>ورشة هندسة الاتصالات</h3>
-                        <p>تطبيقات عملية على شبكات الجيل الحديث وأنظمة الإرسال والاستقبال اللاسلكي.</p>
-                        <span class="gallery-hint"><i class="fa-solid fa-images"></i> عرض الصور (4 صور)</span>
+                        <h3>الفيديو الرسمي لاتحاد طلاب الهندسة</h3>
+                        <p>جولة مصورة من إنتاج فريق الميديا توثق أبرز إنجازات الاتحاد وفعاليات الكلية.</p>
+                        <span class="gallery-hint"><i class="fa-solid fa-circle-play"></i> تشغيل الفيديو الآن</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- نافذة المعرض المنبثقة (Modal Gallery) -->
-    <div id="galleryModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeGallery()">&times;</span>
-            <h2 id="modalTitle">عنوان الحدث</h2>
-            <div class="modal-gallery-grid" id="modalImages">
-                <!-- سيتم تعبئتها ديناميكياً عبر JavaScript -->
-            </div>
-        </div>
-    </div>
-
-    <!-- قسم عن الاتحاد -->
-    <section id="about" class="section about">
+    <!-- خريطة كلية الهندسة التفاعلية -->
+    <section id="campus-map" class="section map-section blueprint-bg-light">
         <div class="container">
-            <h2 class="section-title">عن اتحاد طلاب جامعة حورس</h2>
-            <p class="section-desc">الممثل الشرعي والوحيد لطلاب كلية الهندسة، نسعى لخدمة الطالب وتطوير مهاراته الأكاديمية والمهنية.</p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <i class="fa-solid fa-bullseye"></i>
-                    <h3>رؤيتنا</h3>
-                    <p>إعداد جيل هندسي قيادي قادر على الابتكار وتطوير المجتمع.</p>
+            <div class="section-header">
+                <span class="sub-tag">دليل الحرم الجامعي</span>
+                <h2 class="section-title">خريطة مبنى كلية الهندسة التفاعلية</h2>
+                <p class="section-desc">اختر الدور أو ابحث عن المدرج / المعمل لمعرفة مكانه بدقة داخل مبنى الكلية</p>
+            </div>
+
+            <div class="map-interface">
+                <div class="floor-tabs">
+                    <button class="floor-btn active" onclick="showFloor('ground', this)">الدور الأرضي (G)</button>
+                    <button class="floor-btn" onclick="showFloor('first', this)">الدور الأول (1st)</button>
+                    <button class="floor-btn" onclick="showFloor('second', this)">الدور الثاني (2nd)</button>
+                    <button class="floor-btn" onclick="showFloor('third', this)">الدور الثالث (3rd)</button>
                 </div>
-                <div class="feature-card">
-                    <i class="fa-solid fa-hand-holding-hand"></i>
-                    <h3>رسالتنا</h3>
-                    <p>دعم الأنشطة الطلابية وتذليل العقبات وتوفير بيئة جامعية مثالية.</p>
+
+                <div class="map-display-grid">
+                    <div class="blueprint-box" id="blueprintContainer"></div>
+
+                    <div class="location-details-card" id="locationDetails">
+                        <div class="loc-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+                        <h3 id="locName">اختر مكاناً من المخطط</h3>
+                        <span class="loc-badge" id="locFloor">مبنى كلية الهندسة - جامعة حورس</span>
+                        <p id="locDesc">اضغط على أي مدرج، معمل، أو مكتب إداري في المخطط الهندسي لعرض تفاصيل الوصول إليه ومحتوياته.</p>
+                        <div class="loc-meta" id="locMeta">
+                            <div><i class="fa-solid fa-door-open"></i> <span>أقرب مدخل: البوابة الرئيسية للمبنى</span></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- قسم اتصل بنا -->
+    <!-- قسم الموقع الجغرافي (Geo-Location Hub) -->
+    <section id="geo-location" class="section geo-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-tag">الإحداثيات والموقع</span>
+                <h2 class="section-title">الموقع الجغرافي لجامعة حورس وكلية الهندسة</h2>
+                <p class="section-desc">نقطة تمركز مؤقتة قابلة للتحديث والتثبيت الرسمي بالتنسيق مع إدارة الجامعة</p>
+            </div>
+
+            <div class="geo-grid">
+                <div class="geo-card-visual blueprint-bg">
+                    <div class="geo-pulse-marker">
+                        <div class="pulse-ring"></div>
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="geo-coords">
+                        <span><i class="fa-solid fa-crosshairs"></i> النطاق: دمياط الجديدة - محافظة دمياط - مصر</span>
+                        <small id="geoStatusText">الحالة: تحديد مبدئي (جاهز للربط الرسمي مع الجامعة)</small>
+                    </div>
+                    <div class="geo-actions">
+                        <a href="https://maps.google.com/?q=Horus+University+New+Damietta" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                            <i class="fa-solid fa-diamond-turn-right"></i> فتح الموقع على Google Maps
+                        </a>
+                        <button type="button" class="btn btn-outline" onclick="copyCoordinates()">
+                            <i class="fa-solid fa-copy"></i> نسخ وصف الموقع
+                        </button>
+                    </div>
+                </div>
+
+                <div class="geo-info-panel">
+                    <h3><i class="fa-solid fa-map-pin"></i> بيانات الوصول والتمركز</h3>
+                    <ul class="geo-list">
+                        <li>
+                            <strong>المدينة الجامعية:</strong>
+                            <span>دمياط الجديدة (New Damietta)، شمال الدلتا - جمهورية مصر العربية</span>
+                        </li>
+                        <li>
+                            <strong>الجهة الأكاديمية:</strong>
+                            <span>كلية الهندسة - جامعة حورس (Faculty of Engineering - Horus University)</span>
+                        </li>
+                        <li>
+                            <strong>ملاحظة التحديث:</strong>
+                            <span>تم ضبط هذه الخانة مبدئياً لتسهيل عرض الموقع الجغرافي أمام الإدارة وتحديث الإحداثيات الدقيقة فور اعتمادها.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- دليل الطالب وحاسبة المعدل التراكمي -->
+    <section id="student-guide" class="section guide-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-tag">خدمات أكاديمية</span>
+                <h2 class="section-title">دليل الأقسام وحاسبة المعدل (GPA)</h2>
+                <p class="section-desc">كل ما يحتاجه طالب الهندسة من معلومات عن الأقسام وحساب التقدير الفصلي</p>
+            </div>
+
+            <div class="guide-grid">
+                <div class="departments-box">
+                    <h3><i class="fa-solid fa-layer-group"></i> أقسام كلية الهندسة</h3>
+                    <div class="accordion">
+                        <div class="acc-item active">
+                            <div class="acc-header" onclick="toggleAcc(this)">
+                                <span>الفرقة الإعدادية (إعدادي هندسة)</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="acc-body">
+                                <p>السنة التأسيسية لجميع الطلاب، وتشمل مواد الرياضيات، الفيزياء، الميكانيكا، الرسم الهندسي، ومبادئ البرمجة، ويتم التنسيق للأقسام بعدها بناءً على المجموع والرغبات.</p>
+                            </div>
+                        </div>
+                        <div class="acc-item">
+                            <div class="acc-header" onclick="toggleAcc(this)">
+                                <span>قسم هندسة الاتصالات والإلكترونيات</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="acc-body">
+                                <p>يهتم بأنظمة الاتصالات الحديثة (5G/6G)، تصميم الدوائر الإلكترونية، معالجة الإشارات الرقمية، والأنظمة المدمجة (Embedded Systems).</p>
+                            </div>
+                        </div>
+                        <div class="acc-item">
+                            <div class="acc-header" onclick="toggleAcc(this)">
+                                <span>قسم الهندسة المدنية والمعمارية</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="acc-body">
+                                <p>يشمل التصميم الإنشائي، هندسة المياه والري، الطرق والكباري، بالإضافة إلى التصميم المعماري والتخطيط العمراني المستدام.</p>
+                            </div>
+                        </div>
+                        <div class="acc-item">
+                            <div class="acc-header" onclick="toggleAcc(this)">
+                                <span>قسم هندسة الحاسبات والهندسة الطبية</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="acc-body">
+                                <p>يركز على هندسة البرمجيات، الذكاء الاصطناعي، وتطوير وصيانة الأجهزة الطبية الحيوية وأنظمة التصوير الطبي.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gpa-box">
+                    <h3><i class="fa-solid fa-calculator"></i> حاسبة المعدل الفصلي (GPA)</h3>
+                    <p class="gpa-hint">أدخل الساعات المعتمدة والتقدير لكل مادة لحساب معدلك فوراً:</p>
+                    <div id="gpaCourses">
+                        <div class="gpa-row">
+                            <input type="text" placeholder="اسم المادة (اختياري)" class="course-name">
+                            <select class="course-credits">
+                                <option value="3">3 ساعات</option>
+                                <option value="2">2 ساعة</option>
+                                <option value="4">4 ساعات</option>
+                                <option value="1">1 ساعة</option>
+                            </select>
+                            <select class="course-grade">
+                                <option value="4.0">A / A+ (4.0)</option>
+                                <option value="3.7">A- (3.7)</option>
+                                <option value="3.3">B+ (3.3)</option>
+                                <option value="3.0">B (3.0)</option>
+                                <option value="2.7">B- (2.7)</option>
+                                <option value="2.3">C+ (2.3)</option>
+                                <option value="2.0">C (2.0)</option>
+                                <option value="1.7">C- (1.7)</option>
+                                <option value="1.0">D (1.0)</option>
+                                <option value="0.0">F (0.0)</option>
+                            </select>
+                        </div>
+                        <div class="gpa-row">
+                            <input type="text" placeholder="اسم المادة (اختياري)" class="course-name">
+                            <select class="course-credits">
+                                <option value="3">3 ساعات</option>
+                                <option value="2">2 ساعة</option>
+                                <option value="4">4 ساعات</option>
+                                <option value="1">1 ساعة</option>
+                            </select>
+                            <select class="course-grade">
+                                <option value="4.0">A / A+ (4.0)</option>
+                                <option value="3.7">A- (3.7)</option>
+                                <option value="3.3">B+ (3.3)</option>
+                                <option value="3.0">B (3.0)</option>
+                                <option value="2.7">B- (2.7)</option>
+                                <option value="2.3">C+ (2.3)</option>
+                                <option value="2.0">C (2.0)</option>
+                                <option value="1.7">C- (1.7)</option>
+                                <option value="1.0">D (1.0)</option>
+                                <option value="0.0">F (0.0)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="gpa-actions">
+                        <button type="button" class="btn-small" onclick="addCourseRow()"><i class="fa-solid fa-plus"></i> إضافة مادة</button>
+                        <button type="button" class="btn btn-gold" onclick="calculateGPA()">احسب المعدل</button>
+                    </div>
+                    <div class="gpa-result" id="gpaResult">
+                        المعدل الفصلي المتوقع: <span>0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل والشكاوى الذكي -->
     <section id="contact" class="section contact">
         <div class="container">
-            <h2 class="section-title">تواصل مع إدارة الاتحاد</h2>
+            <div class="section-header">
+                <span class="sub-tag">صوتك مسموع</span>
+                <h2 class="section-title">صندوق المقترحات والشكاوى الطلابية</h2>
+                <p class="section-desc">تواصل مباشرة مع مجلس اتحاد الطلاب وسيتم توجيه رسالتك للجنة المختصة فوراً</p>
+            </div>
             <form id="contactForm" class="contact-form">
-                <div class="form-group">
-                    <input type="text" id="name" placeholder="اسم الطالب / الثلاثي" required>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اسم الطالب</label>
+                        <input type="text" id="studentName" placeholder="الاسم الثلاثي" required>
+                    </div>
+                    <div class="form-group">
+                        <label>القسم / الفرقة</label>
+                        <select id="studentDept" required>
+                            <option value="">اختر القسم...</option>
+                            <option value="إعدادي هندسة">إعدادي هندسة</option>
+                            <option value="هندسة الاتصالات">هندسة الاتصالات</option>
+                            <option value="الهندسة المدنية">الهندسة المدنية</option>
+                            <option value="الهندسة المعمارية">الهندسة المعمارية</option>
+                            <option value="هندسة الحاسبات">هندسة الحاسبات</option>
+                            <option value="الهندسة الطبية">الهندسة الطبية</option>
+                            <option value="هندسة الميكاترونكس">هندسة الميكاترونكس</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="form-group">
-                    <input type="email" id="email" placeholder="البريد الجامعي" required>
+                    <label>نوع الرسالة</label>
+                    <select id="msgType" required>
+                        <option value="مقترح نشاط / فعالية">مقترح نشاط أو فعالية</option>
+                        <option value="مشكلة أكاديمية / جداول">مشكلة أكاديمية أو جداول</option>
+                        <option value="استفسار عام">استفسار عام</option>
+                    </select>
                 </div>
                 <div class="form-group">
-                    <textarea id="message" rows="5" placeholder="اكتب شكواك أو مقترحك هنا..." required></textarea>
+                    <label>تفاصيل الرسالة</label>
+                    <textarea id="message" rows="4" placeholder="اكتب تفاصيل مقترحك أو استفسارك بوضوح..." required></textarea>
                 </div>
-                <button type="submit" class="btn">إرسال المقترح</button>
+                <button type="submit" class="btn btn-gold"><i class="fa-solid fa-paper-plane"></i> إرسال لإدارة الاتحاد</button>
             </form>
         </div>
     </section>
 
-    <!-- الفوتر مع اللوجو والألوان الأصلية -->
+    <!-- الفوتر مع أيقونات السوشيال ميديا التفاعلية -->
     <footer>
         <div class="container footer-content">
-            <div class="footer-logo-area">
-                <!-- تم تعديل الامتداد إلى logo.jpeg -->
-                <img src="logo.jpeg" alt="Logo" class="footer-logo">
-                <div>
-                    <h3>Union HUE</h3>
-                    <p>Faculty of Engineering Students Union - Horus University</p>
+            <div class="footer-top-row">
+                <div class="footer-logo-area">
+                    <img src="logo.jpeg" alt="Logo" class="footer-logo">
+                    <div>
+                        <h3>Union HUE | اتحاد طلاب كلية الهندسة</h3>
+                        <p>Faculty of Engineering Students Union - Horus University, New Damietta</p>
+                    </div>
+                </div>
+
+                <div class="footer-socials">
+                    <a href="https://www.facebook.com/Engineering.horus" target="_blank" rel="noopener noreferrer" class="social-btn fb" aria-label="Facebook" title="فيسبوك">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/hue_engineering/?hl=en" target="_blank" rel="noopener noreferrer" class="social-btn ig" aria-label="Instagram" title="إنستغرام">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@horusuniversityofficial" target="_blank" rel="noopener noreferrer" class="social-btn tt" aria-label="TikTok" title="تيك توك">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn li" aria-label="LinkedIn" title="لينكدإن">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
                 </div>
             </div>
             <p class="copyright">جميع الحقوق محفوظة &copy; 2026 - اتحاد طلاب كلية الهندسة بجامعة حورس</p>
         </div>
     </footer>
+
+    <!-- شريط السوشيال العائم السريع (Floating Social Dock) -->
+    <aside class="floating-social-dock" aria-label="روابط التواصل السريعة">
+        <a href="https://www.facebook.com/Engineering.horus" target="_blank" rel="noopener noreferrer" class="float-btn fb" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/hue_engineering/?hl=en" target="_blank" rel="noopener noreferrer" class="float-btn ig" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com/@horusuniversityofficial" target="_blank" rel="noopener noreferrer" class="float-btn tt" title="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="float-btn li" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+    </aside>
+
+    <!-- نافذة المعرض المنبثقة (Modal) للصور والفيديو -->
+    <div id="galleryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeGallery()">&times;</span>
+            <h2 id="modalTitle">عنوان الحدث</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- نافذة تكبير الصورة (Fullscreen Lightbox) -->
+    <div id="lightboxModal" class="lightbox" onclick="closeLightbox()">
+        <span class="close-lightbox">&times;</span>
+        <img id="lightboxImg" src="" alt="تكبير الصورة">
+    </div>
 
     <script src="script.js"></script>
 </body>
